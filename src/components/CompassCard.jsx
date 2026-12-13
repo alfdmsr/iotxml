@@ -12,16 +12,27 @@ const deg = (v) => (v == null ? '--' : `${Math.round(v)}°`)
 
 // Arah hadap dan kemiringan gelang dari IMU GY-87.
 export default function CompassCard({ device }) {
-  const heading = device.heading_deg ?? 0
+  const stale = Boolean(device?.stale)
+  const imuFault = !stale && device?.status === 'ONLINE' && device?.imu_valid === false
+  const hideValues = stale || imuFault
+  const headingVal = hideValues ? null : device?.heading_deg
+  const rollVal = hideValues ? null : device?.roll_deg
+  const pitchVal = hideValues ? null : device?.pitch_deg
+  const heading = headingVal ?? 0
+  const subtitle = stale
+    ? 'Data kedaluwarsa'
+    : imuFault
+      ? 'Gangguan sensor IMU (GY-87)'
+      : compassLabel(device?.compass_dir)
 
   return (
     <section
       id="orientasi"
-      className="flex h-full flex-col rounded-xl border bg-card p-5"
+      className={`flex h-full flex-col rounded-xl border bg-card p-5 ${imuFault ? 'border-high/40' : ''}`}
     >
-      <div className="flex items-baseline justify-between">
+      <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-lg font-medium">Orientasi gelang</h2>
-        <p className="text-sm font-medium text-primary">{compassLabel(device.compass_dir)}</p>
+        <p className={`text-sm font-medium ${imuFault ? 'text-high' : 'text-primary'}`}>{subtitle}</p>
       </div>
 
       <svg
@@ -51,17 +62,17 @@ export default function CompassCard({ device }) {
         {/* Jarum mengikuti heading; nilai di tengah tetap tegak */}
         <path d="M100 5 L107 24 L100 20 L93 24 Z" fill="var(--primary)" transform={`rotate(${heading} 100 100)`} />
         <text x="100" y="111" fill="currentColor" fontSize="34" fontWeight="500" textAnchor="middle">
-          {deg(device.heading_deg)}
+          {deg(headingVal)}
         </text>
       </svg>
 
       <dl className="mt-auto grid gap-2 text-sm sm:grid-cols-3">
         <div className="rounded-xl bg-muted px-3 py-2">
           <dt className="text-xs text-muted-foreground">Heading</dt>
-          <dd className="font-medium tabular-nums">{deg(device.heading_deg)}</dd>
+          <dd className="font-medium tabular-nums">{deg(headingVal)}</dd>
         </div>
-        <Tilt label="Roll" value={device.roll_deg} />
-        <Tilt label="Pitch" value={device.pitch_deg} />
+        <Tilt label="Roll" value={rollVal} />
+        <Tilt label="Pitch" value={pitchVal} />
       </dl>
     </section>
   )

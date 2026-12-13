@@ -3,7 +3,7 @@ import SosPanel from '../components/SosPanel'
 import BatteryTile from '../components/tiles/BatteryTile'
 import DeviceTile from '../components/tiles/DeviceTile'
 import HeartTile from '../components/tiles/HeartTile'
-import LocationTile from '../components/tiles/LocationTile'
+import OrientationTile from '../components/tiles/OrientationTile'
 import StatusTile from '../components/tiles/StatusTile'
 import { useData } from '../context/useData'
 import { timeAgo } from '../utils/format'
@@ -81,14 +81,13 @@ export default function DashboardPage({ deviceId, device, bpmHistory, events, pe
           bpmHistory={bpmHistory}
           className="sm:col-span-2 lg:col-span-8 lg:col-start-1 lg:row-start-2"
         />
-        <BatteryTile device={device} className="lg:col-span-3 lg:col-start-1 lg:row-start-3" />
+        <BatteryTile deviceId={deviceId} device={device} className="lg:col-span-3 lg:col-start-1 lg:row-start-3" />
         <DeviceTile
           device={device}
           events={events}
           className="lg:col-span-3 lg:col-start-6 lg:row-start-1"
         />
-        <LocationTile
-          deviceId={deviceId}
+        <OrientationTile
           device={device}
           className="sm:col-span-2 lg:col-span-5 lg:col-start-4 lg:row-start-3"
         />

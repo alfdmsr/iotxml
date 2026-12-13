@@ -1,6 +1,7 @@
 import { MapPinOff } from 'lucide-react'
 import { cn } from 'cn'
 import EmptyState from '../EmptyState'
+import CalibrateWifiDialog from './CalibrateWifiDialog'
 import DeviceMap from './DeviceMap'
 import { GoogleMapsButton, LocationFields } from './LocationInfo'
 import LocateButton from './LocateButton'
@@ -49,6 +50,7 @@ export default function LocationPanel({ deviceId, className }) {
         {loc && <LocationFields location={loc} />}
         <div className="grid gap-2">
           <LocateButton deviceId={deviceId} />
+          <CalibrateWifiDialog deviceId={deviceId} />
           {loc && <GoogleMapsButton location={loc} />}
         </div>
       </div>

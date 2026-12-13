@@ -1,4 +1,8 @@
+import { RotateCcw } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useData } from '../context/useData'
 import { useNow } from '../hooks/useNow'
+import { BATTERY_MODEL, formatBatteryDuration } from '../utils/batteryEstimate'
 import { lastInferenceMs } from '../utils/status'
 import { compassLabel, formatTime, timeAgo, urgencyStyle } from '../utils/format'
 
@@ -12,7 +16,22 @@ function groups(device, events, deviceId) {
       rows: [
         ['ID perangkat', deviceId],
         ['Status', device.stale ? 'Offline (Data kedaluwarsa)' : device.status === 'ONLINE' ? 'Online' : 'Offline'],
-        ['Baterai', device.battery_pct == null ? 'N/A (Tanpa Sensor ADC)' : show(device.battery_pct, '%')],
+        [
+          'Baterai',
+          device.battery_pct == null
+            ? 'N/A (Tanpa Sensor ADC)'
+            : device.battery_estimated
+              ? `~${device.battery_pct}% (Estimasi tanpa ADC · sisa ~${formatBatteryDuration(device.battery_remaining_min)})`
+              : show(device.battery_pct, '%'),
+        ],
+        ...(device.battery_estimated
+          ? [
+              [
+                'Model estimasi daya',
+                `LiPo ${BATTERY_MODEL.nominalLabel} (${device.battery_mah ?? BATTERY_MODEL.usableMah}/${BATTERY_MODEL.usableMah} mAh · ${device.battery_current_ma || 0} mA)`,
+              ],
+            ]
+          : []),
         ['Terakhir terlihat', timeAgo(device.last_seen_ms)],
         ['Waktu data terakhir', formatTime(device.last_seen_ms)],
       ],
@@ -51,6 +70,7 @@ function groups(device, events, deviceId) {
 
 // Semua field dari devices/<deviceId>.
 export default function DevicePage({ device, events, deviceId }) {
+  const { resetBatteryEstimate } = useData()
   useNow()
   if (!device) return null
 
@@ -58,7 +78,21 @@ export default function DevicePage({ device, events, deviceId }) {
     <div className="grid gap-3 md:grid-cols-2">
       {groups(device, events, deviceId).map(({ title, rows }) => (
         <section key={title} className="rounded-xl border bg-card p-5">
-          <h2 className="mb-2 text-lg font-medium">{title}</h2>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h2 className="text-lg font-medium">{title}</h2>
+            {title === 'Perangkat' && device.battery_estimated && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => resetBatteryEstimate(deviceId, 100)}
+                className="h-7 text-xs"
+              >
+                <RotateCcw className="mr-1.5 size-3.5" aria-hidden="true" />
+                Reset baterai 100%
+              </Button>
+            )}
+          </div>
           <dl className="text-sm">
             {rows.map(([label, value]) => (
               <div

@@ -38,6 +38,33 @@ export async function writeCommand(deviceId, command) {
   }
 }
 
+// Self-hosted Wi-Fi anchor database: mendaftarkan BSSID Wi-Fi yang dilihat gelang ke koordinat lokasi ini.
+// Disimpan di bawah `devices/<deviceId>/wifi_anchors/` agar selalu selaras dengan aturan Firebase RTDB.
+export async function writeWifiAnchors(deviceId, bssids, { lat, lng, label }) {
+  if (!db) throw new Error('Konfigurasi Firebase di .env belum diisi.')
+  const list = (Array.isArray(bssids) ? bssids : Object.values(bssids || {})).filter(Boolean)
+  if (!list.length) throw new Error('Gelang belum mengirim daftar Wi-Fi di sekitarnya. Tekan "Cari gelang" dulu.')
+  const now = Date.now()
+  const updates = {}
+  for (const key of list) {
+    const clean = String(key).toLowerCase().replace(/[^a-f0-9]/g, '')
+    if (clean.length < 6) continue
+    updates[`devices/${deviceId}/wifi_anchors/${clean}`] = {
+      lat: Number(lat),
+      lng: Number(lng),
+      label: (label || '').trim() || 'Anchor Wi-Fi',
+      updated_ms: now,
+    }
+  }
+  if (Object.keys(updates).length === 0) throw new Error('Tidak ada BSSID Wi-Fi valid untuk dikalibrasi.')
+  try {
+    await update(ref(db), updates)
+    return Object.keys(updates).length
+  } catch (e) {
+    throw new Error(denied(e), { cause: e })
+  }
+}
+
 export async function writeEventPatch(deviceId, eventId, patch, clearDeviceSos = false) {
   if (!isFirebaseConfigured || !db) {
     throw new Error('Konfigurasi Firebase di .env belum diisi.')

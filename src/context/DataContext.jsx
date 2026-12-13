@@ -2,6 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createBpmHistory, createMockState, sampleLocation } from '../data/mock'
 import { MAX_POINTS, tick } from '../data/simulator'
 import { clearStore, loadStore, saveStore } from '../data/storage'
+import {
+  BATTERY_MODEL,
+  batteryPctFromMah,
+  currentDrawMa,
+  remainingMinutesFromMah,
+  stepBatteryEstimate,
+} from '../utils/batteryEstimate'
 import { OFFLINE_TIMEOUT_S } from '../utils/format'
 import { liveNotifications } from '../utils/notifications'
 import { eventStatus, isEventOpen } from '../utils/status'
@@ -14,6 +21,8 @@ import { DataContext } from './useData'
 //              sudah dibaca tersimpan di localStorage browser ini.
 const DATA_MODE = import.meta.env.VITE_DATA_MODE === 'firebase' ? 'firebase' : 'demo'
 const DEMO = DATA_MODE === 'demo'
+const BYPASS_AUTH = !DEMO && import.meta.env.VITE_BYPASS_AUTH === 'true'
+const DEFAULT_DEVICE_ID = import.meta.env.VITE_DEVICE_ID || 'wristband-01'
 const KEY = DEMO ? 'sos-demo-data-v1' : 'sos-fb-overlay-v1'
 const DEMO_LOCATE_MS = 3000 // mode demo: gelang menjawab "Cari gelang" setelah 3 detik
 const DEMO_CONNECT_MS = 5000 // mode demo: gelang baru tersambung setelah 5 detik
@@ -35,11 +44,21 @@ function initialStore() {
     prefs: {}, // preferensi per uid
     readIds: [], // notifikasi yang sudah dibaca
     eventPatches: {},
+    batteryEst: {}, // estimasi kapasitas baterai berbasis model arus per deviceId (tanpa ADC)
   }
 }
 
 const NO_REMOTE = { devices: {}, eventsByDevice: {}, users: null }
 const DONE = { ok: true }
+const BYPASS_PROFILE = {
+  id: 'penanggap-lokal',
+  name: 'Penanggap',
+  username: 'penanggap',
+  email: 'penanggap@local',
+  phone: '',
+  role: 'caregiver',
+  status: 'active',
+}
 
 // Nama gelang selama nama pemakainya belum diisi: wristband-01 → Gelang 01
 const plainName = (deviceId) => `Gelang ${deviceId.replace(/^wristband-/, '')}`
@@ -79,8 +98,16 @@ export function DataProvider({ children }) {
   const setStore = (fn) => setState((st) => ({ ...st, store: fn(st.store) }))
   const [remote, setRemote] = useState(NO_REMOTE)
   // Sesi Firebase: ready false = masih memeriksa apakah pengguna sudah masuk.
-  const [session, setSession] = useState({ ready: DEMO, profile: null })
-  const profile = session.profile?.status === 'active' ? session.profile : null
+  const [session, setSession] = useState({ ready: DEMO || BYPASS_AUTH, profile: null })
+  const bypassDeviceIds = useMemo(() => {
+    const keys = Object.keys(store.deviceMeta || {})
+    return (keys.length ? keys : [DEFAULT_DEVICE_ID]).sort()
+  }, [store.deviceMeta])
+  const effectiveSession = useMemo(
+    () => (BYPASS_AUTH ? { ready: true, profile: { ...BYPASS_PROFILE, device_ids: bypassDeviceIds } } : session),
+    [session, bypassDeviceIds],
+  )
+  const profile = effectiveSession.profile?.status === 'active' ? effectiveSession.profile : null
   const uid = profile?.id || null
   const isAdmin = profile?.role === 'admin'
   // Keadaan koneksi milik uid yang tercatat; pengguna lain mulai lagi dari "connecting".
@@ -105,7 +132,7 @@ export function DataProvider({ children }) {
 
   // Gelang. Firebase: admin = terdaftar di browser ini + semua yang ditugaskan; penanggap = miliknya saja.
   const idsKey = [
-    ...new Set([...(DEMO || isAdmin ? Object.keys(store.deviceMeta) : []), ...(DEMO ? [] : users.flatMap((u) => u.device_ids))]),
+    ...new Set([...(DEMO || isAdmin || BYPASS_AUTH ? Object.keys(store.deviceMeta) : []), ...(DEMO ? [] : users.flatMap((u) => u.device_ids))]),
   ].sort().join()
   const deviceIds = useMemo(() => idsKey.split(',').filter(Boolean), [idsKey])
   const { simRunning, simIntervalMs } = store.settings
@@ -125,7 +152,7 @@ export function DataProvider({ children }) {
   // Mode firebase: sesi masuk. Data pengguna sebelumnya dibuang saat akun berganti.
   const lastUid = useRef(null)
   useEffect(() => {
-    if (DEMO) return
+    if (DEMO || BYPASS_AUTH) return
     let stop = () => {}
     let cancelled = false
     import('../services/firebaseAuth').then(({ watchSession }) => {
@@ -151,7 +178,7 @@ export function DataProvider({ children }) {
 
   // Mode firebase: daftar akun (admin)
   useEffect(() => {
-    if (DEMO || !uid || !isAdmin) return
+    if (DEMO || BYPASS_AUTH || !uid || !isAdmin) return
     let stop = () => {}
     let cancelled = false
     import('../services/firebaseAuth').then(({ watchUsers }) => {
@@ -208,22 +235,72 @@ export function DataProvider({ children }) {
   // Gelang terdaftar yang belum mengirim data tampil sebagai NO_DATA (offline abu-abu).
   const timeoutMs = (store.settings.offlineTimeoutS ?? OFFLINE_TIMEOUT_S) * 1000
   const now = Math.max(clock, ...deviceIds.map((id) => (DEMO ? store.devices[id] : remote.devices[id])?.last_seen_ms || 0))
-  const devices = Object.fromEntries(
+  const baseDevices = Object.fromEntries(
     deviceIds.map((id) => {
       const d = { ...NO_DATA, ...(DEMO ? store.devices[id] : remote.devices[id]) }
       const hasData = Boolean(d.last_seen_ms && d.last_seen_ms > 0)
       const stale = hasData && now - d.last_seen_ms > timeoutMs
-      if (!stale) return [id, { ...d, stale: false}]
+      if (!stale) return [id, { ...d, stale: false }]
       return [
-              id,
-              {
-                ...d,
-                status: 'OFFLINE',
-                stale: true,
-                last_sos_active: Boolean(d.sos_active),
-                sos_active: false,
-              },
-            ]
+        id,
+        {
+          ...d,
+          status: 'OFFLINE',
+          stale: true,
+          last_sos_active: Boolean(d.sos_active),
+          sos_active: false,
+        },
+      ]
+    }),
+  )
+
+  // Integrasi konsumsi arus baterai (tanpa ADC) setiap 5 detik selama gelang ONLINE
+  const baseDevicesRef = useRef(baseDevices)
+  useEffect(() => {
+    baseDevicesRef.current = baseDevices
+  })
+  useEffect(() => {
+    if (DEMO) return
+    const current = baseDevicesRef.current
+    const trackedIds = Object.entries(current)
+      .filter(([, d]) => d.battery_pct == null && d.last_seen_ms > 0)
+      .map(([id]) => id)
+    if (!trackedIds.length) return
+
+    setState((st) => {
+      const prevMap = st.store.batteryEst || {}
+      let changed = false
+      const nextMap = { ...prevMap }
+      for (const id of trackedIds) {
+        const prev = prevMap[id]
+        const next = stepBatteryEstimate(prev, current[id], clock)
+        if (!prev || Math.abs(next.mah - prev.mah) > 1e-6 || next.updatedAtMs !== prev.updatedAtMs) {
+          nextMap[id] = next
+          changed = true
+        }
+      }
+      if (!changed) return st
+      return { ...st, store: { ...st.store, batteryEst: nextMap } }
+    })
+  }, [clock])
+
+  const devices = Object.fromEntries(
+    Object.entries(baseDevices).map(([id, d]) => {
+      if (d.battery_pct != null || !d.last_seen_ms) return [id, d]
+      const saved = store.batteryEst?.[id]
+      const est = stepBatteryEstimate(saved, d, now)
+      const drawMa = currentDrawMa(d)
+      return [
+        id,
+        {
+          ...d,
+          battery_pct: batteryPctFromMah(est.mah),
+          battery_estimated: true,
+          battery_mah: Number(est.mah.toFixed(1)),
+          battery_current_ma: drawMa,
+          battery_remaining_min: remainingMinutesFromMah(est.mah, drawMa),
+        },
+      ]
     }),
   )
 
@@ -273,7 +350,8 @@ export function DataProvider({ children }) {
         [eventId]: { ...currentEvents[eventId], ...full },
       }
       const stillOpen = Object.entries(nextEvents).some(([id, e]) => !closing.includes(id) && isEventOpen(e))
-      const clearDeviceSos = !stillOpen
+      // Matikan alarm di gelang begitu penanggap menanggapi / menyelesaikan kejadian (tidak terhalang event lama).
+      const clearDeviceSos = !stillOpen || full.acknowledged === true
 
       // Optimistic update di state lokal agar UI langsung berubah
       change((s) => {
@@ -368,9 +446,19 @@ export function DataProvider({ children }) {
     }, DEMO_LOCATE_MS)
   }
 
+  // Kalibrasi 1x: simpan BSSID Wi-Fi yang sedang dilihat gelang ke `devices/<id>/wifi_anchors/` lalu minta gelang memindai ulang.
+  async function calibrateWifiLocation(deviceId, { lat, lng, label, userId }) {
+    if (DEMO) return 0
+    const bssids = devices[deviceId]?.last_wifi_bssids
+    const { writeWifiAnchors } = await import('../data/firebaseSource')
+    const count = await writeWifiAnchors(deviceId, bssids, { lat, lng, label })
+    await locateDevice(deviceId, userId || uid || 'penanggap-lokal')
+    return count
+  }
+
   // Satu gelang dipegang satu penanggap; userId null = belum ditugaskan.
   function assignDevice(deviceId, userId) {
-    if (!DEMO) return saveUsers(assignmentUpdates(deviceId, userId))
+    if (!DEMO) return BYPASS_AUTH ? DONE : saveUsers(assignmentUpdates(deviceId, userId))
     change((s) => ({
       ...s,
       users: s.users.map((u) => {
@@ -385,6 +473,7 @@ export function DataProvider({ children }) {
   function upsertUser(user) {
     if (!DEMO) {
       if (user.prefs) change((s) => ({ ...s, prefs: { ...s.prefs, [user.id]: user.prefs } }))
+      if (BYPASS_AUTH) return DONE
       const fields = ['name', 'phone', ...(isAdmin ? ['role', 'status'] : [])].filter((k) => user[k] !== undefined)
       return fields.length ? saveUsers(Object.fromEntries(fields.map((k) => [`${user.id}/${k}`, user[k]]))) : DONE
     }
@@ -402,7 +491,7 @@ export function DataProvider({ children }) {
   }
 
   function removeUser(userId) {
-    if (!DEMO) return saveUsers({ [userId]: null })
+    if (!DEMO) return BYPASS_AUTH ? DONE : saveUsers({ [userId]: null })
     change((s) => ({ ...s, users: s.users.filter((u) => u.id !== userId) }))
     return DONE
   }
@@ -503,6 +592,20 @@ export function DataProvider({ children }) {
 
   const setSettings = (patch) => change((s) => ({ ...s, settings: { ...s.settings, ...patch } }))
 
+  const resetBatteryEstimate = (deviceId, pct = 100) => {
+    const clamped = Math.max(0, Math.min(100, pct))
+    change((s) => ({
+      ...s,
+      batteryEst: {
+        ...(s.batteryEst || {}),
+        [deviceId]: {
+          mah: (clamped / 100) * BATTERY_MODEL.usableMah,
+          updatedAtMs: Date.now(),
+        },
+      },
+    }))
+  }
+
   function resetDemoData() {
     clearStore(KEY)
     const fresh = initialStore()
@@ -531,7 +634,7 @@ export function DataProvider({ children }) {
     devices,
     deviceMeta: store.deviceMeta,
     users,
-    session,
+    session: effectiveSession,
     // Penanggap yang bisa ditugaskan: hanya yang aktif
     caregivers: users.filter((u) => u.role === 'caregiver' && u.status === 'active'),
     wearerOf,
@@ -560,6 +663,7 @@ export function DataProvider({ children }) {
     // Permintaan terbaru, termasuk dari pengguna lain (devices/<id>/command)
     locateAt: (deviceId) => Math.max(locateRequests[deviceId] || 0, devices[deviceId]?.command?.at || 0) || null,
     locateDevice,
+    calibrateWifiLocation,
     acknowledge,
     updateEvent,
     assignDevice,
@@ -572,6 +676,7 @@ export function DataProvider({ children }) {
     markNotificationRead,
     addNotification,
     setSettings,
+    resetBatteryEstimate,
     resetDemoData,
   }
 

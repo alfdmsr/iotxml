@@ -5,6 +5,7 @@ import { cn } from 'cn'
 import { useData } from '../../context/useData'
 import { useNow } from '../../hooks/useNow'
 import { statusLine } from '../../utils/deviceStatus'
+import { formatBatteryDuration } from '../../utils/batteryEstimate'
 import { formatBpm, timeAgo } from '../../utils/format'
 import { fixLine, fixTitle, validLocation } from '../../utils/location'
 import { sosState } from '../../utils/status'
@@ -133,12 +134,18 @@ function Info({ device }) {
     <Section icon={low ? BatteryLow : BatteryMedium} title="Baterai" className="justify-between @xl:flex-1 @4xl:w-44 @4xl:flex-none">
       <div>
         <p className={cn('text-2xl font-semibold tracking-tight tabular-nums', low && 'text-high')}>
-          {pct == null ? 'N/A' : `${pct}%`}
+          {pct == null ? 'N/A' : device.battery_estimated ? `~${pct}%` : `${pct}%`}
         </p>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
           <div className={cn('h-full rounded-full', low ? 'bg-high' : online ? 'bg-chart-1' : 'bg-offline')} style={{ width: `${pct ?? 0}%` }} />
         </div>
-        {low && <p className="mt-1.5 text-xs font-medium text-high">Perlu diisi daya</p>}
+        {low ? (
+          <p className="mt-1.5 text-xs font-medium text-high">Perlu diisi daya</p>
+        ) : device.battery_estimated ? (
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            Estimasi ~{formatBatteryDuration(device.battery_remaining_min)}
+          </p>
+        ) : null}
       </div>
       <div className="text-sm">
         <p className={cn('flex items-center gap-1.5 font-medium', online ? 'text-ok' : 'text-offline')}>
