@@ -13,9 +13,9 @@ import { sosState } from '../../utils/status'
 
 const FILTERS = {
   all: { label: 'Semua', fn: () => true },
-  sos: { label: 'SOS aktif', fn: (d) => d?.sos_active },
+  sos: { label: 'SOS', fn: (d) => d?.sos_active },
   offline: { label: 'Offline', fn: (d) => d?.status !== 'ONLINE' },
-  battery: { label: 'Baterai lemah', fn: (d) => d?.battery_pct != null && d.battery_pct < 20 },
+  battery: { label: 'Baterai <20%', fn: (d) => d?.battery_pct != null && d.battery_pct < 20 },
 }
 
 // Monitoring Gelang: semua gelang secara live, tampilan grid atau tabel. Klik → detail.
@@ -35,7 +35,7 @@ export default function MonitoringPage() {
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari gelang atau pemakai…" aria-label="Cari gelang" className="h-8 w-full sm:w-60" />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari…" aria-label="Cari gelang" className="h-8 w-full sm:w-52" />
         <div role="group" aria-label="Saring gelang" className="flex flex-wrap gap-1">
           {Object.entries(FILTERS).map(([key, f]) => {
             const n = deviceIds.filter((id) => f.fn(devices[id])).length

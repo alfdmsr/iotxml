@@ -80,22 +80,22 @@ function SystemForm() {
   }
 
   const hint = {
-    bpmLow: 'Di bawah batas ini detak jantung ditandai merah.',
-    bpmHigh: 'Di atas batas ini detak jantung ditandai merah.',
-    offlineTimeoutS: 'Gelang dianggap offline bila tidak mengirim data selama ini.',
-    simIntervalS: demo ? 'Seberapa sering data contoh diperbarui.' : 'Hanya untuk mode demo.',
+    bpmLow: 'Batas minimal BPM normal.',
+    bpmHigh: 'Batas maksimal BPM normal.',
+    offlineTimeoutS: 'Batas waktu dianggap offline.',
+    simIntervalS: demo ? 'Jeda pembaruan data demo.' : 'Khusus mode demo.',
   }
 
   return (
     <SettingsSection
       title="Sistem"
-      description="Batas detak jantung, timeout offline, simulator, dan mode pemeliharaan. Khusus admin, berlaku di browser ini."
+      description="Batas BPM, timeout, dan pengaturan lanjutan."
       onSubmit={save}
-      saveLabel="Simpan sistem"
+      saveLabel="Simpan"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         {NUMBERS.map(([key, label, min, max, unit]) => (
-          <div key={key} className="grid content-start gap-2">
+          <div key={key} className="grid content-start gap-1.5">
             <FormField id={`s-${key}`} label={`${label} (${unit})`} error={errors[key]}>
               <TextInput
                 id={`s-${key}`}
@@ -109,41 +109,46 @@ function SystemForm() {
                 onChange={(e) => setValue(key)(e.target.value)}
               />
             </FormField>
-            <p className="text-sm text-muted-foreground">{hint[key]}</p>
+            <p className="text-xs text-muted-foreground">{hint[key]}</p>
           </div>
         ))}
       </div>
 
-      <div className="grid gap-3">
-        <h3 className="text-sm font-medium">Simulator {demo ? '' : '(hanya mode demo)'}</h3>
-        <SwitchRow
-          id="s-sim"
-          label="Jalankan simulator"
-          description="BPM, baterai, dan waktu terakhir terlihat bergerak seperti gelang asli."
-          checked={demo && form.simRunning}
-          onChange={setValue('simRunning')}
-          disabled={!demo}
-        />
-        <SwitchRow
-          id="s-random"
-          label="SOS acak"
-          description="Sesekali memunculkan SOS baru (rata-rata sekali tiap 3 menit) untuk latihan."
-          checked={demo && form.simRandomSos}
-          onChange={setValue('simRandomSos')}
-          disabled={!demo}
-        />
-      </div>
+      <details className="rounded-lg border p-4">
+        <summary className="cursor-pointer text-sm font-medium">Pengaturan Lanjutan (Simulator & Pemeliharaan)</summary>
+        <div className="mt-4 grid gap-4">
+          <div className="grid gap-3">
+            <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Simulator {demo ? '' : '(mode demo)'}</h3>
+            <SwitchRow
+              id="s-sim"
+              label="Jalankan simulator"
+              description="Perbarui BPM & baterai otomatis."
+              checked={demo && form.simRunning}
+              onChange={setValue('simRunning')}
+              disabled={!demo}
+            />
+            <SwitchRow
+              id="s-random"
+              label="SOS acak"
+              description="Simulasi SOS berkala tiap ±3 menit."
+              checked={demo && form.simRandomSos}
+              onChange={setValue('simRandomSos')}
+              disabled={!demo}
+            />
+          </div>
 
-      <div className="grid gap-3">
-        <h3 className="text-sm font-medium">Pemeliharaan</h3>
-        <SwitchRow
-          id="s-maintenance"
-          label="Mode pemeliharaan"
-          description="Penanggap melihat halaman 503 sampai mode ini dimatikan. Admin tetap bisa masuk. Alarm SOS tidak sampai ke penanggap selama mode ini aktif."
-          checked={form.maintenance}
-          onChange={setValue('maintenance')}
-        />
-      </div>
+          <div className="grid gap-3">
+            <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Pemeliharaan</h3>
+            <SwitchRow
+              id="s-maintenance"
+              label="Mode pemeliharaan"
+              description="Tutup akses penanggap sementara (tampil halaman 503)."
+              checked={form.maintenance}
+              onChange={setValue('maintenance')}
+            />
+          </div>
+        </div>
+      </details>
     </SettingsSection>
   )
 }
@@ -153,8 +158,8 @@ function ResetCard({ onReset }) {
   const [open, setOpen] = useState(false)
   const demo = mode === 'demo'
   const [title, body] = demo
-    ? ['Reset data demo', 'Mengembalikan semua gelang, kejadian SOS, pengguna, pesan, dan pengaturan ke data contoh awal.']
-    : ['Hapus data lokal', 'Menghapus tanggapan, pengguna, pesan, dan pengaturan yang tersimpan di browser ini. Data di Firebase tidak diubah.']
+    ? ['Reset Demo', 'Kembalikan seluruh data ke kondisi awal.']
+    : ['Hapus Lokal', 'Hapus data lokal browser ini. Data Firebase tetap aman.']
 
   return (
     <section aria-labelledby="reset-title" className="grid gap-3 rounded-lg border border-crit/40 p-4">

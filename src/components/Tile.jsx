@@ -26,7 +26,6 @@ export default function Tile({
   statusTone = 'text-muted-foreground',
   solid = false,
   visual = false,
-  compact = false,
   className = '',
   children,
 }) {
@@ -37,7 +36,7 @@ export default function Tile({
     <Card
       data-tile={label}
       className={cn(
-        'relative min-h-36 min-w-0 justify-between gap-2 py-3 shadow-none transition-colors hover:border-ring lg:min-h-0',
+        'relative min-h-36 min-w-0 justify-between gap-2.5 py-3.5 shadow-none transition-colors hover:border-ring lg:min-h-0',
         solid && 'text-white',
         className,
       )}
@@ -64,7 +63,7 @@ export default function Tile({
             soft,
           )}
         >
-          {compact ? '→' : 'Lihat detail →'}
+          →
         </Link>
       </CardFooter>
     </Card>

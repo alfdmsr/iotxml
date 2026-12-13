@@ -29,7 +29,7 @@ export default function AnalyticsTab({ deviceId, device, events, bpmHistory }) {
           <CardTitle className="flex items-center gap-2 font-medium">
             <HeartPulse size={16} className="text-muted-foreground" /> Detak jantung
           </CardTitle>
-          <CardDescription>Batas normal {lo}–{hi} BPM (area abu-abu); garis merah = di luar batas.</CardDescription>
+          <CardDescription>Normal {lo}–{hi} BPM</CardDescription>
           <CardAction>
             <div role="group" aria-label="Rentang waktu" className="flex rounded-md border p-0.5">
               {Object.entries(RANGES).map(([key, r]) => {
@@ -65,15 +65,13 @@ export default function AnalyticsTab({ deviceId, device, events, bpmHistory }) {
             {stats ? (
               <BpmRangeChart data={data} withDate={range === '24j'} />
             ) : (
-              <EmptyState icon={HeartPulse} title="Belum ada data detak jantung">
-                Data muncul setelah gelang mengirim pembacaan BPM yang valid.
-              </EmptyState>
+              <EmptyState icon={HeartPulse} title="Belum ada data BPM" />
             )}
           </div>
           <p className="text-xs text-muted-foreground">
             {range === 'live'
-              ? `${data.length} pembacaan terakhir sejak halaman dibuka.`
-              : `${RANGES[range].label} terakhir, satu titik tiap ${range === '1j' ? 'menit' : '5 menit'} (data contoh).`}
+              ? `${data.length} data live`
+              : `${RANGES[range].label} · contoh`}
           </p>
         </CardContent>
       </Card>

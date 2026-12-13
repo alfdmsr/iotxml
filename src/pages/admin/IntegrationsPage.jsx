@@ -11,10 +11,10 @@ import { useData } from '../../context/useData'
 // Ikon generik (bukan logo merek).
 const ICON = { telegram: Send, whatsapp: MessageCircle, email: Mail, firebase: Database, mqtt: RadioTower, maps: MapPin }
 const FIREBASE = {
-  demo: { label: 'Mode demo', className: 'bg-high-soft text-high', hint: 'Isi .env dan set VITE_DATA_MODE=firebase untuk membaca data gelang asli.' },
-  connecting: { label: 'Menghubungkan…', className: 'bg-muted text-muted-foreground', hint: 'Menunggu data pertama.' },
-  connected: { label: 'Terhubung', className: 'bg-ok-soft text-ok', hint: 'Membaca devices/ dan sos_events/ (hanya baca).' },
-  error: { label: 'Gagal', className: 'bg-crit-soft text-crit', hint: 'Periksa konfigurasi .env dan aturan Firebase.' },
+  demo: { label: 'Demo', className: 'bg-high-soft text-high', hint: 'Atur VITE_DATA_MODE=firebase di .env' },
+  connecting: { label: 'Menghubungkan…', className: 'bg-muted text-muted-foreground', hint: 'Menunggu sinyal' },
+  connected: { label: 'Terhubung', className: 'bg-ok-soft text-ok', hint: 'Baca devices/ & sos_events/' },
+  error: { label: 'Gagal', className: 'bg-crit-soft text-crit', hint: 'Cek .env & rules Firebase' },
 }
 
 // Integrasi (simulasi kecuali Firebase): hubungkan / putuskan, saring, cari.

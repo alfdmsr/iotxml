@@ -46,7 +46,7 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-      <AuthHeading title="Masuk">Masukkan username atau email dan password akunmu.</AuthHeading>
+      <AuthHeading title="Masuk">Masuk ke dashboard pemantauan.</AuthHeading>
 
       <form onSubmit={submit} className="grid gap-4" noValidate>
         <FormField id="login" label="Username atau email">
@@ -101,7 +101,7 @@ export default function LoginPage() {
         onClick={() => toast.info('Masuk dengan Google belum tersedia di mode demo.')}
       >
         <GoogleMark />
-        Lanjutkan dengan Google
+        Masuk Google
       </Button>
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
@@ -118,11 +118,8 @@ export default function LoginPage() {
 
 function DemoAccounts({ onPick }) {
   return (
-    <section aria-labelledby="demo-title" className="mt-5 rounded-lg border border-dashed p-3 text-sm">
-      <h2 id="demo-title" className="font-medium">
-        Akun demo
-      </h2>
-      <p className="text-xs text-muted-foreground">Pilih untuk mengisi form, lalu tekan Masuk.</p>
+    <details className="mt-5 rounded-lg border border-dashed p-3 text-sm">
+      <summary className="cursor-pointer font-medium">Akun Demo</summary>
       <ul className="mt-2 grid gap-1">
         {DEMO_ACCOUNTS.map((a) => (
           <li key={a.username}>
@@ -133,14 +130,12 @@ function DemoAccounts({ onPick }) {
             >
               <span className="font-mono text-xs">{a.username}</span>
               <span className="font-mono text-xs text-muted-foreground">{a.password}</span>
-              <span className="ml-auto text-xs text-muted-foreground">
-                {a.role}, {a.note}
-              </span>
+              <span className="ml-auto text-xs text-muted-foreground">{a.role}</span>
             </button>
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   )
 }
 

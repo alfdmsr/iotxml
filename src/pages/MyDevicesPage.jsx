@@ -13,7 +13,7 @@ export default function MyDevicesPage({ deviceIds }) {
     return (
       <section className="rounded-xl border bg-card">
         <EmptyState icon={Watch} title="Belum ada gelang" action={connect} className="py-16">
-          Belum ada gelang yang ditugaskan kepadamu. Hubungi admin, atau hubungkan gelang baru.
+          Hubungkan gelang baru atau hubungi admin.
         </EmptyState>
       </section>
     )

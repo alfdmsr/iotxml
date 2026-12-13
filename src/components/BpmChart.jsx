@@ -55,7 +55,7 @@ export default function BpmChart({ data }) {
   return (
     <section id="detak" className="flex h-full flex-col rounded-xl border bg-card p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-medium">Riwayat detak jantung</h2>
+        <h2 className="text-lg font-medium">Detak Jantung</h2>
         <div className="flex items-center gap-4 text-xs text-muted-foreground">
           <Legend color={COLOR.normal} text={`Normal ${BPM_LOW}–${BPM_HIGH}`} />
           <Legend color={COLOR.out} text="Di luar batas" />
@@ -85,7 +85,7 @@ function Plot({ data, className }) {
   if (data.length === 0) {
     return (
       <p className={`grid place-items-center text-sm text-muted-foreground ${className}`}>
-        Menunggu data BPM dari gelang.
+        Menunggu data BPM
       </p>
     )
   }

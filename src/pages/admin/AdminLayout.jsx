@@ -28,7 +28,7 @@ const DETAIL = /^\/admin\/gelang\/([^/]+)(\/[^/]+)?\/?$/
 function FleetSubtitle() {
   useNow()
   const { deviceIds, lastUpdated } = useData()
-  return `${deviceIds.length} gelang · Diperbarui ${timeAgo(lastUpdated)}`
+  return `${deviceIds.length} gelang · ${timeAgo(lastUpdated)}`
 }
 
 // Judul dan tombol kembali; detail gelang punya dua tingkat (gelang → halamannya).

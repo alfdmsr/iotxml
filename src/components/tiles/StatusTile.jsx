@@ -13,17 +13,15 @@ const RING = {
 }
 
 function statusText(device, pending, { tone, active }) {
-  if (!device) return 'Menunggu data gelang'
+  if (!device) return 'Menunggu data'
   if (device.stale) {
-    if (pending > 0) return `Gelang offline · ${pending} SOS lama menunggu`
-    return device.last_sos_active
-      ? 'Data kedaluwarsa · status SOS terakhir tidak live'
-      : 'Gelang offline · Data kedaluwarsa'
+    if (pending > 0) return `Offline · ${pending} menunggu`
+    return 'Offline · data terakhir'
   }
-  if (tone === 'neutral') return 'Gelang offline'
-  const offline = device.status !== 'ONLINE' ? ', data terakhir' : ''
-  if (pending > 0) return `${pending} SOS menunggu${offline}`
-  return active ? `SOS sudah ditanggapi${offline}` : 'Tidak ada SOS menunggu'
+  if (tone === 'neutral') return 'Offline'
+  const offline = device.status !== 'ONLINE' ? ' · offline' : ''
+  if (pending > 0) return `${pending} menunggu${offline}`
+  return active ? `Ditanggapi${offline}` : 'Aman'
 }
 
 

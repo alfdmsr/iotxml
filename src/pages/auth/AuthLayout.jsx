@@ -30,10 +30,10 @@ export default function AuthLayout({ children }) {
       <div className="relative hidden overflow-hidden bg-muted lg:block" aria-hidden="true">
         <div className="absolute top-14 left-14 max-w-md">
           <p className="text-2xl font-semibold tracking-tight">
-            Setiap SOS sampai ke penanggap dalam hitungan detik.
+            Respons SOS dalam hitungan detik.
           </p>
           <p className="mt-2 text-muted-foreground">
-            Pantau detak jantung, baterai, dan kejadian SOS dari semua gelang di satu layar.
+            Pantau BPM, baterai, dan status SOS dalam satu layar.
           </p>
         </div>
         <img

@@ -7,39 +7,29 @@ export function faqItems({ base, admin, lo, hi }) {
   const devicesPage = admin ? `${base}/penugasan` : '/gelang-saya'
   return [
     {
-      q: 'Bagaimana cara memakai gelang?',
+      q: 'Cara pakai gelang',
       text: 'pakai gelang pergelangan tangan isi daya baterai wifi',
       a: (
         <ul className="list-disc space-y-1 pl-5">
-          <li>Pakai gelang di pergelangan tangan dengan sensor menempel ke kulit supaya detak jantung terbaca.</li>
-          <li>Isi daya sampai penuh. Peringatan muncul di dashboard saat baterai di bawah 20%.</li>
-          <li>Gelang mengirim data lewat WiFi 2,4 GHz. Pastikan WiFi di rumah pemakai menyala.</li>
-          <li>Kalau BPM tertulis "—", sensor belum membaca dengan stabil. Kencangkan sedikit tali gelang.</li>
+          <li>Tempelkan sensor ke kulit pergelangan agar BPM terbaca.</li>
+          <li>Peringatan baterai muncul otomatis di bawah 20%.</li>
+          <li>Gunakan Wi-Fi 2,4 GHz.</li>
+          <li>Jika BPM "—", kencangkan tali gelang.</li>
         </ul>
       ),
     },
     {
-      q: 'Bagaimana gerakan Triple Wrist Twist?',
+      q: 'Gestur Triple Wrist Twist',
       text: 'gestur gerakan triple wrist twist putar pergelangan',
-      a: (
-        <p>
-          Putar pergelangan tangan bolak-balik tiga kali dengan cepat. Model di dalam gelang mengenali gerakan ini lalu
-          mengirim SOS. Gerakan sehari-hari yang pelan tidak memicu SOS. Di dashboard sumbernya tertulis "Gestur".
-        </p>
-      ),
+      a: <p>Putar pergelangan 3× cepat bolak-balik untuk memicu SOS. Sumber tercatat sebagai "Gestur".</p>,
     },
     {
-      q: 'Bisakah mengirim SOS lewat sentuhan?',
+      q: 'SOS lewat sensor sentuh',
       text: 'sos sentuhan tombol sentuh touch',
-      a: (
-        <p>
-          Bisa. Sentuh sensor sentuh pada gelang untuk mengirim SOS tanpa gerakan, berguna saat tangan sulit digerakkan.
-          Di dashboard sumbernya tertulis "Sentuhan".
-        </p>
-      ),
+      a: <p>Tahan sensor sentuh 3 detik untuk SOS manual. Tap 2× untuk membatalkan atau mematikan alarm.</p>,
     },
     {
-      q: 'Apa arti urgensi NORMAL, HIGH, dan CRITICAL?',
+      q: 'Arti status urgensi',
       text: 'urgensi normal high critical tinggi kritis arti',
       a: (
         <dl className="grid gap-2">
@@ -47,59 +37,54 @@ export function faqItems({ base, admin, lo, hi }) {
             <dt className="font-medium">
               NORMAL · <UrgencyLabel urgency="NORMAL" className="font-normal" />
             </dt>
-            <dd>Tidak ada SOS. Pemakai dalam keadaan biasa.</dd>
+            <dd>Aman, tidak ada SOS.</dd>
           </div>
           <div>
             <dt className="font-medium">
               HIGH · <UrgencyLabel urgency="HIGH" className="font-normal" />
             </dt>
-            <dd>SOS terkirim dengan detak jantung normal atau belum terbaca. Segera tanggapi.</dd>
+            <dd>SOS aktif, BPM normal/belum terbaca.</dd>
           </div>
           <div>
             <dt className="font-medium">
               CRITICAL · <UrgencyLabel urgency="CRITICAL" className="font-normal" />
             </dt>
-            <dd>
-              SOS terkirim dan detak jantung di luar batas normal ({lo}–{hi} BPM). Tanggapi saat itu juga.
-            </dd>
+            <dd>SOS aktif dengan BPM di luar {lo}–{hi}.</dd>
           </div>
         </dl>
       ),
     },
     {
-      q: 'Apa yang harus dilakukan saat ada SOS?',
+      q: 'Langkah saat SOS aktif',
       text: 'sos tanggapi apa yang dilakukan langkah alarm palsu selesai',
       a: (
         <ol className="list-decimal space-y-1 pl-5">
-          <li>Tekan <strong>Tanggapi</strong> pada banner merah atau di Riwayat SOS, lalu pilih tindakan.</li>
-          <li>Hubungi pemakai atau keluarganya. Kalau tidak ada jawaban, segera menuju lokasi.</li>
-          <li>Kalau keadaan gawat, telepon nomor darurat (112) tanpa menunggu.</li>
-          <li>Setelah aman, tandai <strong>Selesai</strong> dan tulis catatan. Pilih <strong>Alarm palsu</strong> bila SOS tidak disengaja.</li>
+          <li>Klik <strong>Tanggapi</strong> pada banner atau Riwayat SOS.</li>
+          <li>Hubungi pemakai atau langsung menuju lokasi.</li>
+          <li>Hubungi 112 jika kondisi gawat darurat.</li>
+          <li>Tandai <strong>Selesai</strong> atau <strong>Alarm palsu</strong> setelah aman.</li>
         </ol>
       ),
     },
     {
-      q: 'Bagaimana cara menghubungkan gelang baru?',
+      q: 'Hubungkan gelang baru',
       text: 'hubungkan gelang baru daftar sambungkan firmware engineer',
       a: (
         <p>
           Buka{' '}
           <Link to={devicesPage} className="font-medium text-primary underline-offset-4 hover:underline">
             {admin ? 'Gelang & Penugasan' : 'Gelang Saya'}
-          </Link>{' '}
-          lalu tekan <strong>Hubungkan Gelang</strong>. Isi ID gelang dan nama pemakai, kirim panduan ke tim Engineer
-          (ID gelang dan URL Firebase), lalu tunggu sampai gelang mengirim data pertama.
+          </Link>
+          , klik <strong>Hubungkan Gelang</strong>, salin konfigurasi ke firmware, lalu tunggu sinyal.
         </p>
       ),
     },
     {
-      q: 'Kenapa gelang tampil offline atau "Tidak diketahui"?',
+      q: 'Penyebab status offline',
       text: 'offline tidak diketahui tidak terhubung data terakhir',
       a: (
         <p>
-          Gelang tidak mengirim data dalam beberapa saat terakhir: baterai habis, WiFi mati, atau di luar jangkauan.
-          Dashboard tidak menganggap gelang offline sebagai "Aman". Cek baterai dan WiFi, lalu gunakan{' '}
-          <strong>Uji koneksi</strong> di halaman detail gelang.
+          Baterai habis, Wi-Fi terputus, atau di luar jangkauan. Cek koneksi lewat tombol <strong>Uji</strong> di halaman perangkat.
         </p>
       ),
     },

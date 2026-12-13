@@ -27,7 +27,7 @@ export default function AccountSettings() {
   }
 
   return (
-    <SettingsSection title="Akun" description="Nama, bahasa, dan zona waktu." onSubmit={save} saveLabel="Simpan akun">
+    <SettingsSection title="Akun" description="Nama, bahasa, dan zona waktu." onSubmit={save} saveLabel="Simpan">
       <FormField id="a-name" label="Nama" error={error}>
         <TextInput
           id="a-name"
@@ -54,10 +54,8 @@ export default function AccountSettings() {
             ))}
           </SelectContent>
         </Select>
-        <p id="a-language-desc" className="text-sm text-muted-foreground">
-          {form.language === 'en'
-            ? 'Terjemahan English belum tersedia; tampilan tetap Bahasa Indonesia.'
-            : 'Bahasa tampilan dashboard.'}
+        <p id="a-language-desc" className="text-xs text-muted-foreground">
+          {form.language === 'en' ? 'Belum tersedia; tetap Bahasa Indonesia.' : 'Bahasa antarmuka.'}
         </p>
       </div>
 
@@ -75,8 +73,8 @@ export default function AccountSettings() {
             ))}
           </SelectContent>
         </Select>
-        <p id="a-timezone-desc" className="text-sm text-muted-foreground">
-          Semua jam di dashboard memakai zona ini. Sekarang pukul {clockIn(form.timezone)}.
+        <p id="a-timezone-desc" className="text-xs text-muted-foreground">
+          Waktu lokal: {clockIn(form.timezone)}.
         </p>
       </div>
     </SettingsSection>

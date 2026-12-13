@@ -41,17 +41,17 @@ export const CAREGIVER_GROUPS = [
     label: 'Lainnya',
     items: [
       { icon: Settings, label: 'Pengaturan', to: '/pengaturan', nested: true },
-      { icon: LifeBuoy, label: 'Pusat Bantuan', to: '/bantuan' },
+      { icon: LifeBuoy, label: 'Bantuan', to: '/bantuan' },
     ],
   },
 ]
 
 export const ADMIN_MENU = [
   { icon: LayoutGrid, label: 'Dashboard', to: '/admin' },
-  { icon: MonitorDot, label: 'Monitoring Gelang', to: '/admin/monitoring' },
+  { icon: MonitorDot, label: 'Monitoring', to: '/admin/monitoring' },
   { icon: ScrollText, label: 'Log SOS', to: '/admin/sos' },
   { icon: Users, label: 'Pengguna', to: '/admin/pengguna' },
-  { icon: Watch, label: 'Gelang & Penugasan', to: '/admin/penugasan' },
+  { icon: Watch, label: 'Penugasan', to: '/admin/penugasan' },
   { icon: BarChart3, label: 'Laporan', to: '/admin/laporan' },
   { icon: Cable, label: 'Integrasi', to: '/admin/integrasi' },
   { icon: MessagesSquare, label: 'Pesan', to: '/admin/pesan' },
@@ -63,7 +63,7 @@ export const ADMIN_GROUPS = [
     label: 'Lainnya',
     items: [
       { icon: Settings, label: 'Pengaturan', to: '/admin/pengaturan', nested: true },
-      { icon: LifeBuoy, label: 'Pusat Bantuan', to: '/admin/bantuan' },
+      { icon: LifeBuoy, label: 'Bantuan', to: '/admin/bantuan' },
     ],
   },
 ]

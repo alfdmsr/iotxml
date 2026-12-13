@@ -28,9 +28,9 @@ export default function SidebarSettings({ groups }) {
   return (
     <SettingsSection
       title="Sidebar"
-      description="Pilih menu yang ingin ditampilkan. Halaman yang disembunyikan tetap bisa dibuka lewat pencarian (Ctrl+K)."
+      description="Pilih menu tampil. Menu tersembunyi tetap tersedia di Ctrl+K."
       onSubmit={save}
-      saveLabel="Simpan sidebar"
+      saveLabel="Simpan"
     >
       {groups.map((group) => (
         <fieldset key={group.label} className="grid gap-3">

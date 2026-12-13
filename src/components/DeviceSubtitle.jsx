@@ -7,17 +7,13 @@ export default function DeviceSubtitle({ deviceId, showDevice = true }) {
   useNow()
   const { devices, wearerOf } = useData()
   const device = devices[deviceId]
-  const verb = device.stale
-    ? 'Offline (Data kedaluwarsa), terakhir terlihat'
-    : device.status === 'ONLINE'
-      ? 'Diperbarui'
-      : 'Offline, terakhir terlihat'
-
+  const prefix = device.stale || device.status !== 'ONLINE' ? 'Offline · ' : ''
 
   return (
     <>
-      {showDevice && `${wearerOf(deviceId)}, ${deviceId} · `}
-      {verb} {timeAgo(device.last_seen_ms)}
+      {showDevice && `${wearerOf(deviceId)} · `}
+      {prefix}
+      {timeAgo(device.last_seen_ms)}
     </>
   )
 }

@@ -20,7 +20,7 @@ export default function DeviceTile({ device, events, className }) {
       label="Perangkat"
       status={
         device?.stale
-          ? `Data kedaluwarsa · ${timeAgo(device.last_seen_ms)}`
+          ? `Offline · ${timeAgo(device.last_seen_ms)}`
           : device?.last_seen_ms
             ? timeAgo(device.last_seen_ms)
             : 'Belum ada data'

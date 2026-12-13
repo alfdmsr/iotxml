@@ -16,7 +16,7 @@ export default function OrientationTile({ device, className }) {
   const imuFault = device?.status === 'ONLINE' && device?.imu_valid === false
   const heading = imuFault ? null : device?.heading_deg
   const status = imuFault
-    ? 'Gangguan sensor IMU (tidak valid)'
+    ? 'Sensor error'
     : heading == null
       ? 'Belum ada data'
       : compassLabel(device.compass_dir)

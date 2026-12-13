@@ -15,55 +15,45 @@ export default function DashboardPage({ device, bpmHistory, events, pending, ack
   const stale = Boolean(device?.stale)
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3.5">
       {connectionError && (
         <div
           role="alert"
-          className="flex shrink-0 items-start gap-2.5 rounded-xl border border-crit/30 bg-crit-soft px-4 py-2.5 text-sm text-crit"
+          className="flex shrink-0 items-center gap-2.5 rounded-xl border border-crit/30 bg-crit-soft px-4 py-2 text-xs text-crit"
         >
-          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <div className="min-w-0 leading-snug">
-            <p className="font-semibold">Gangguan Koneksi Firebase</p>
-            <p className="text-xs text-foreground/90">{connectionError}</p>
-          </div>
+          <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+          <span className="font-semibold">Koneksi Firebase terputus</span>
+          <span className="truncate text-foreground/80">· {connectionError}</span>
         </div>
       )}
 
       {stale && (
         <div
           role="status"
-          className="flex shrink-0 items-start gap-2.5 rounded-xl border border-border bg-offline-soft px-4 py-2.5 text-sm"
+          className="flex shrink-0 items-center gap-2.5 rounded-xl border border-border bg-offline-soft px-4 py-2 text-xs"
         >
-          <WifiOff className="mt-0.5 size-4 shrink-0 text-offline" aria-hidden="true" />
-          <div className="min-w-0 leading-snug">
-            <p className="font-semibold">Data Kedaluwarsa · Perangkat Offline</p>
-            <p className="text-xs text-muted-foreground">
-              Gelang terakhir mengirim data {timeAgo(device.last_seen_ms)}. Status prediksi SOS dan sensor tidak bersifat live.
-            </p>
-          </div>
+          <WifiOff className="size-4 shrink-0 text-offline" aria-hidden="true" />
+          <span className="font-semibold">Perangkat offline</span>
+          <span className="text-muted-foreground">· Data terakhir {timeAgo(device.last_seen_ms)}</span>
         </div>
       )}
 
       {faults.length > 0 && (
         <div
           role="alert"
-          className="flex shrink-0 items-start gap-2.5 rounded-xl border border-high/40 bg-high-soft px-4 py-2.5 text-sm text-high"
+          className="flex shrink-0 flex-wrap items-center gap-2 rounded-xl border border-high/40 bg-high-soft px-4 py-2 text-xs text-high"
         >
-          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <div className="min-w-0 leading-snug">
-            <p className="font-semibold">Peringatan Gangguan Sensor</p>
-            <ul className="mt-0.5 list-disc pl-4 text-xs text-foreground/90">
-              {faults.map((f) => (
-                <li key={f.key}>
-                  <strong>{f.sensor}:</strong> {f.detail}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+          <span className="font-semibold">Gangguan sensor:</span>
+          {faults.map((f) => (
+            <span key={f.key} className="rounded-md bg-background/70 px-2 py-0.5 font-medium text-foreground">
+              {f.sensor}
+            </span>
+          ))}
         </div>
       )}
 
-      <div className="grid min-h-0 flex-1 gap-3 sm:grid-cols-2 lg:min-h-112 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="grid min-h-0 flex-1 gap-3.5 sm:grid-cols-2 lg:min-h-112 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]">
         <StatusTile
           device={device}
           pending={pending}

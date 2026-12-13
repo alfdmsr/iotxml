@@ -8,15 +8,15 @@ import { useBpmLimits } from '../hooks/useBpmLimits'
 import { faqItems } from './help/faqItems'
 
 const EMERGENCY = [
-  { number: '112', label: 'Darurat umum', hint: 'Satu nomor untuk semua keadaan darurat' },
-  { number: '118', label: 'Ambulans', hint: 'Atau 119, layanan gawat darurat kesehatan' },
-  { number: '110', label: 'Polisi', hint: 'Kejahatan atau gangguan keamanan' },
+  { number: '112', label: 'Darurat Umum', hint: 'Layanan darurat terpadu' },
+  { number: '118', label: 'Ambulans', hint: 'Gawat darurat medis (118/119)' },
+  { number: '110', label: 'Polisi', hint: 'Keamanan & darurat kriminal' },
 ]
 
 const TEAM = [
-  { icon: Monitor, name: 'Divisi Fullstack', hint: 'Dashboard ini: akun, tampilan, dan data.' },
-  { icon: Cpu, name: 'Divisi Engineer', hint: 'Perangkat gelang, firmware ESP32, dan WiFi.' },
-  { icon: Watch, name: 'Divisi Machine Learning', hint: 'Pengenalan gerakan Triple Wrist Twist.' },
+  { icon: Monitor, name: 'Fullstack', hint: 'Dashboard, akun, dan data.' },
+  { icon: Cpu, name: 'Engineer', hint: 'Hardware gelang, ESP32, dan Wi-Fi.' },
+  { icon: Watch, name: 'Machine Learning', hint: 'Model gestur Triple Wrist Twist.' },
 ]
 
 const norm = (s) => s.toLowerCase().trim()
@@ -36,9 +36,8 @@ export default function HelpPage({ base = '' }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="faq-title" className="text-lg font-semibold">
-              Pertanyaan umum
+              Bantuan & FAQ
             </h2>
-            <p className="text-sm text-muted-foreground">Cara memakai gelang dan menanggapi SOS.</p>
           </div>
           <div className="relative w-full sm:w-64">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -74,9 +73,8 @@ export default function HelpPage({ base = '' }) {
         <section aria-labelledby="emergency-title" className="grid gap-3 rounded-xl border bg-card p-4 sm:p-5">
           <div>
             <h2 id="emergency-title" className="font-semibold">
-              Nomor darurat Indonesia
+              Nomor Darurat
             </h2>
-            <p className="text-sm text-muted-foreground">Simpan nomor ini di HP pemakai dan keluarganya.</p>
           </div>
           <ul className="grid gap-2">
             {EMERGENCY.map((e) => (
@@ -104,9 +102,9 @@ export default function HelpPage({ base = '' }) {
         <section aria-labelledby="team-title" className="grid gap-3 rounded-xl border bg-card p-4 sm:p-5">
           <div>
             <h2 id="team-title" className="font-semibold">
-              Kontak tim
+              Tim Proyek
             </h2>
-            <p className="text-sm text-muted-foreground">Kelompok 2, UAS IoT × ML.</p>
+            <p className="text-xs text-muted-foreground">Kelompok 2 · IoT × ML</p>
           </div>
           <ul className="grid gap-3">
             {TEAM.map(({ icon: Icon, name, hint }) => (
@@ -121,7 +119,7 @@ export default function HelpPage({ base = '' }) {
           </ul>
           <Button asChild variant="outline">
             <Link to={`${base}/pesan`}>
-              <MessagesSquare /> {admin ? 'Buka Pesan' : 'Kirim pesan ke admin'}
+              <MessagesSquare /> {admin ? 'Buka Pesan' : 'Kirim Pesan'}
             </Link>
           </Button>
         </section>

@@ -7,17 +7,16 @@ export default function StepGuide({ deviceId }) {
   return (
     <div className="grid gap-4 text-sm">
       <p className="text-muted-foreground">
-        Dashboard tidak tersambung langsung ke gelang. Gelang ESP32 menulis ke Firebase lewat WiFi, lalu dashboard membaca data yang sama.
-        Berikan informasi ini ke tim Engineer.
+        Salin konfigurasi berikut ke firmware ESP32-S3.
       </p>
-      <CopyField label="ID gelang (DEVICE_ID di firmware)" value={deviceId} />
-      <CopyField label="URL Firebase Realtime Database" value={firebaseUrl()} placeholder="Belum diatur (VITE_FB_DATABASE_URL di .env)" />
-      <p className="flex items-start gap-2 rounded-md bg-high-soft px-3 py-2 text-high">
-        <Wifi size={16} className="mt-0.5 shrink-0" />
-        <span>ESP32 hanya bisa memakai WiFi <strong>2,4 GHz</strong>, bukan 5 GHz. Pastikan jaringan di rumah pemakai mendukungnya.</span>
+      <CopyField label="DEVICE_ID" value={deviceId} />
+      <CopyField label="URL Firebase RTDB" value={firebaseUrl()} placeholder="Atur VITE_FB_DATABASE_URL di .env" />
+      <p className="flex items-center gap-2 rounded-md bg-high-soft px-3 py-2 text-xs text-high">
+        <Wifi size={15} className="shrink-0" />
+        <span>Wajib Wi-Fi <strong>2,4 GHz</strong> (ESP32 tidak mendukung 5 GHz).</span>
       </p>
       <details className="rounded-md border p-3">
-        <summary className="cursor-pointer font-medium">Field yang wajib dikirim</summary>
+        <summary className="cursor-pointer font-medium">Skema field JSON</summary>
         <div className="mt-3 grid gap-3">
           <FieldList title={`devices/${deviceId}`} rows={DEVICE_FIELDS} />
           <FieldList title={`sos_events/${deviceId}/<idKejadian>`} rows={EVENT_FIELDS} />

@@ -6,7 +6,7 @@ import StatusBadge from './StatusBadge'
 import Tile from './Tile'
 import { useData } from '../context/useData'
 import { useNow } from '../hooks/useNow'
-import { formatBpm, urgencyStyle } from '../utils/format'
+import { formatBpm } from '../utils/format'
 import { cardTone, sosState } from '../utils/status'
 import { statusLine } from '../utils/deviceStatus'
 
@@ -28,7 +28,7 @@ export default function DeviceCard({ deviceId, to = `/admin/gelang/${deviceId}` 
     <Tile
       to={to}
       icon={device.sos_active ? Siren : Watch}
-      label={`${wearerOf(deviceId)}, ${deviceId}`}
+      label={wearerOf(deviceId)}
       action={<StatusBadge urgency={device.urgency} offline={unknown} />}
       status={statusLine(device, pending)}
       statusTone={state.tone === 'high' || low ? 'text-high' : 'text-muted-foreground'}
@@ -38,8 +38,8 @@ export default function DeviceCard({ deviceId, to = `/admin/gelang/${deviceId}` 
       <CardTitle className="text-2xl tracking-tight">
         {state.label}
       </CardTitle>
-      <dl className="mt-2 grid grid-cols-4 gap-2">
-        <Field label="Status" value={online ? 'Online' : 'Offline'} solid={surface.solid} />
+      <dl className="mt-2.5 grid grid-cols-3 gap-3">
+        <Field label="Koneksi" value={online ? 'Online' : 'Offline'} solid={surface.solid} />
         <Field
           label="BPM"
           value={formatBpm(device.bpm, device.bpm_valid)}
@@ -47,10 +47,9 @@ export default function DeviceCard({ deviceId, to = `/admin/gelang/${deviceId}` 
         />
         <Field
           label="Baterai"
-          value={low ? <Badge variant="high">{device.battery_pct}%</Badge> : device.battery_pct == null ? 'N/A' : `${device.battery_pct}%`}
+          value={low ? <Badge variant="high">{device.battery_pct}%</Badge> : device.battery_pct == null ? '—' : `${device.battery_pct}%`}
           solid={surface.solid}
         />
-        <Field label="Urgensi" value={urgencyStyle(device.urgency).label} solid={surface.solid} />
       </dl>
     </Tile>
   )

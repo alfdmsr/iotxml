@@ -42,7 +42,7 @@ export default function AlarmBanner({ events, onAck, viewTo }) {
         {TRIGGER_LABEL[e.trigger_source]}, {timeAgo(e.timestamp_ms)}
         {' · '}
         <span className="tabular-nums">BPM {formatBpm(e.bpm, e.bpm_valid)}</span>
-        {rest > 0 && <span className="font-medium"> · +{rest} SOS lain menunggu</span>}
+        {rest > 0 && <span className="font-medium"> · +{rest} lagi</span>}
       </p>
       <div className="flex items-center gap-1">
         {onAck ? (
@@ -53,11 +53,11 @@ export default function AlarmBanner({ events, onAck, viewTo }) {
             className="cursor-pointer bg-white text-black hover:bg-white/90"
             onClick={() => onAck(e)}
           >
-            Tanggapi sekarang
+            Tanggapi
           </Button>
         ) : (
           <Button asChild size="sm" variant="secondary" className="bg-white text-black hover:bg-white/90">
-            <Link to={viewTo}>Lihat log SOS</Link>
+            <Link to={viewTo}>Buka Log</Link>
           </Button>
         )}
       </div>

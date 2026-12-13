@@ -39,15 +39,15 @@ export default function ConnectionCard({ deviceId, remove }) {
         </span>
         <div className="min-w-0 flex-1">
           <h2 id="koneksi" className="font-medium">
-            {fresh ? 'Terhubung' : d?.last_seen_ms ? 'Tidak terhubung' : 'Belum pernah mengirim data'}
+            {fresh ? 'Terhubung' : d?.last_seen_ms ? 'Offline' : 'Belum terhubung'}
           </h2>
           <p className="text-sm text-muted-foreground">
-            {d?.last_seen_ms ? `Terakhir terlihat ${timeAgo(d.last_seen_ms)} (${formatTime(d.last_seen_ms)})` : `Menunggu data pertama di devices/${deviceId}`}
+            {d?.last_seen_ms ? `${timeAgo(d.last_seen_ms)} · ${formatTime(d.last_seen_ms)}` : `Menunggu devices/${deviceId}`}
           </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" className="cursor-pointer" onClick={test}>
-            <Activity /> Uji koneksi
+            <Activity /> Uji
           </Button>
           {remove && (
             <Button variant="outline" size="sm" className="cursor-pointer text-crit hover:text-crit" onClick={() => setConfirm(true)}>

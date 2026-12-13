@@ -38,12 +38,12 @@ export default function NotificationSettings() {
   return (
     <SettingsSection
       title="Notifikasi"
-      description="Atur kapan alarm berbunyi dan peringatan apa yang ditampilkan."
+      description="Atur alarm dan peringatan perangkat."
       onSubmit={save}
-      saveLabel="Simpan notifikasi"
+      saveLabel="Simpan"
     >
       <fieldset className="grid gap-3">
-        <legend className="mb-3 text-sm font-medium">Beri tahu saya tentang</legend>
+        <legend className="mb-2 text-sm font-medium">Filter alarm</legend>
         <RadioGroup value={form.notify} onValueChange={set('notify')} aria-describedby="n-notify-desc">
           {NOTIFY.map(([value, label]) => (
             <div key={value} className="flex items-center gap-3">
@@ -54,45 +54,45 @@ export default function NotificationSettings() {
             </div>
           ))}
         </RadioGroup>
-        <p id="n-notify-desc" className="text-sm text-muted-foreground">
-          Mengatur suara alarm. Banner merah tetap tampil untuk semua SOS sampai ditanggapi.
+        <p id="n-notify-desc" className="text-xs text-muted-foreground">
+          Berlaku untuk suara alarm. Banner SOS tetap tampil.
         </p>
       </fieldset>
 
       <div className="grid gap-3">
-        <h3 className="text-sm font-medium">Saluran dan peringatan</h3>
+        <h3 className="text-sm font-medium">Saluran & Peringatan</h3>
         <SwitchRow
           id="n-sound"
           label="Suara alarm"
-          description="Bunyi peringatan di browser ini selama ada SOS yang belum ditanggapi."
+          description="Bunyi peringatan saat ada SOS aktif."
           checked={form.alarmSound}
           onChange={set('alarmSound')}
         />
         <SwitchRow
           id="n-telegram"
-          label="Notifikasi Telegram"
-          description={`Kirim SOS ke Telegram (simulasi). ${telegramReady ? 'Integrasi Telegram tersambung.' : 'Integrasi Telegram belum disambungkan admin.'}`}
+          label="Telegram"
+          description={telegramReady ? 'Terhubung (simulasi).' : 'Belum dihubungkan admin.'}
           checked={form.telegram}
           onChange={set('telegram')}
         />
         <SwitchRow
           id="n-email"
-          label="Email ringkasan harian"
-          description={`Ringkasan SOS kemarin dikirim tiap pagi ke ${user.email} (simulasi).`}
+          label="Ringkasan email"
+          description={`Laporan harian ke ${user.email}.`}
           checked={form.dailyEmail}
           onChange={set('dailyEmail')}
         />
         <SwitchRow
           id="n-battery"
-          label="Peringatan baterai lemah"
-          description="Tampilkan notifikasi saat baterai gelang di bawah 20%."
+          label="Baterai lemah"
+          description="Notifikasi saat daya di bawah 20%."
           checked={form.lowBattery}
           onChange={set('lowBattery')}
         />
         <SwitchRow
           id="n-offline"
-          label="Peringatan gelang offline"
-          description="Tampilkan notifikasi saat gelang berhenti mengirim data."
+          label="Gelang offline"
+          description="Notifikasi saat perangkat terputus."
           checked={form.offline}
           onChange={set('offline')}
         />

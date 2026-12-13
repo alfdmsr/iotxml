@@ -42,21 +42,19 @@ export default function ProfileSettings() {
   }
 
   return (
-    <SettingsSection title="Profil" description="Data diri yang dilihat admin dan penanggap lain." onSubmit={save} saveLabel="Simpan profil">
+    <SettingsSection title="Profil" description="Identitas dan kontak darurat." onSubmit={save} saveLabel="Simpan">
       <FormField id="p-username" label="Username" error={errors.username}>
         <TextInput id="p-username" value={form.username} onChange={set('username')} error={errors.username} autoComplete="username" />
       </FormField>
-      <p className="-mt-3 text-sm text-muted-foreground">Dipakai untuk masuk, selain email.</p>
       <FormField id="p-name" label="Nama" error={errors.name}>
         <TextInput id="p-name" value={form.name} onChange={set('name')} error={errors.name} autoComplete="name" />
       </FormField>
       <FormField id="p-email" label="Email" error={errors.email}>
         <TextInput id="p-email" type="email" value={form.email} onChange={set('email')} error={errors.email} autoComplete="email" />
       </FormField>
-      <FormField id="p-phone" label="Nomor HP darurat" error={errors.phone}>
+      <FormField id="p-phone" label="HP Darurat" error={errors.phone}>
         <TextInput id="p-phone" type="tel" value={form.phone} onChange={set('phone')} error={errors.phone} placeholder="0812 3456 7890" autoComplete="tel" />
       </FormField>
-      <p className="-mt-3 text-sm text-muted-foreground">Nomor yang bisa dihubungi saat ada SOS.</p>
       <FormField id="p-bio" label="Bio" error={errors.bio}>
         <Textarea
           id="p-bio"

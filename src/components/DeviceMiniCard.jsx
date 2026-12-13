@@ -37,8 +37,9 @@ export default function DeviceMiniCard({ deviceId }) {
         <span className={cn('truncate text-xs', tone.solid ? 'text-white/90' : 'text-muted-foreground')}>{d ? statusLine(d, pendingOf(deviceId)) : '—'}</span>
       </span>
       <span className={cn('flex gap-3 text-xs tabular-nums', tone.solid ? 'text-white/90' : 'text-muted-foreground')}>
-        <span>BPM {formatBpm(d?.bpm, d?.bpm_valid)}</span>
-        <span>Baterai {d?.battery_pct == null ? 'N/A' : `${d.battery_pct}%`}</span>
+        <span>{formatBpm(d?.bpm, d?.bpm_valid)} BPM</span>
+        <span>·</span>
+        <span>{d?.battery_pct == null ? '—' : `${d.battery_pct}%`}</span>
       </span>
     </Link>
   )

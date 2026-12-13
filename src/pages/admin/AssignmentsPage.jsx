@@ -92,8 +92,8 @@ export default function AssignmentsPage() {
         title={`Hapus ${deleting ?? ''}?`}
         description={
           mode === 'demo'
-            ? 'Gelang dikeluarkan dari daftar beserta data contohnya dan dilepas dari penanggapnya.'
-            : 'Gelang dikeluarkan dari daftar dan dilepas dari penanggapnya. Data di Firebase tidak diubah.'
+            ? 'Gelang dan data contohnya dihapus dari daftar.'
+            : 'Gelang dihapus dari daftar. Data Firebase tetap aman.'
         }
         onConfirm={() => {
           removeDevice(deleting)

@@ -7,11 +7,11 @@ import { useBpmLimits } from '../../hooks/useBpmLimits'
 function bpmStatus(device, { lo, hi, isOut }) {
   if (device?.bpm == null) return ['Belum ada data']
   if (device.status !== 'ONLINE') {
-    return [device.bpm_valid ? 'Data terakhir sebelum offline' : 'Offline, BPM tidak terbaca']
+    return [device.bpm_valid ? 'Data terakhir' : 'Offline']
   }
-  if (!device.bpm_valid) return ['Gangguan sensor BPM (tidak valid)', 'text-high']
-  if (isOut(device.bpm)) return [`Valid, di luar batas ${lo}–${hi}`, 'text-crit']
-  return ['Valid, normal', 'text-ok']
+  if (!device.bpm_valid) return ['Sensor error', 'text-high']
+  if (isOut(device.bpm)) return [`Di luar ${lo}–${hi}`, 'text-crit']
+  return ['Normal', 'text-ok']
 }
 
 function summary(values) {

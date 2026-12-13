@@ -17,7 +17,7 @@ export default function StepWait({ deviceId, startedAt }) {
         <CircleCheck size={44} className="text-ok" />
         <p className="text-lg font-semibold">Terhubung</p>
         <p className="text-sm text-muted-foreground">
-          {deviceId} mengirim data: BPM {formatBpm(d.bpm, d.bpm_valid)}, baterai {d.battery_pct == null ? 'N/A' : `${d.battery_pct}%`}.
+          {deviceId} · {formatBpm(d.bpm, d.bpm_valid)} BPM · {d.battery_pct == null ? 'Tanpa ADC' : `${d.battery_pct}%`}
         </p>
       </div>
     )
@@ -36,7 +36,7 @@ export default function StepWait({ deviceId, startedAt }) {
           </p>
         </div>
         <Tips mode={mode} />
-        <p className="text-xs text-muted-foreground">Gelang tetap terdaftar. Kamu bisa uji koneksi lagi nanti dari halaman detail gelang.</p>
+        <p className="text-xs text-muted-foreground">Gelang tetap terdaftar. Uji lagi di halaman perangkat.</p>
       </div>
     )
   }
@@ -44,12 +44,12 @@ export default function StepWait({ deviceId, startedAt }) {
   return (
     <div role="status" aria-live="polite" className="grid justify-items-center gap-2 py-4 text-center">
       <Loader2 size={44} className="text-primary motion-safe:animate-spin" />
-      <p className="text-lg font-semibold">Menunggu sinyal gelang…</p>
+      <p className="text-lg font-semibold">Menunggu sinyal…</p>
       <p className="text-sm text-muted-foreground">
-        Nyalakan gelang dan pastikan tersambung ke WiFi. Dashboard memeriksa <span className="font-mono">devices/{deviceId}</span>.
+        Nyalakan gelang. Memantau <span className="font-mono">devices/{deviceId}</span>.
       </p>
-      <p className="text-xs text-muted-foreground tabular-nums">Batas waktu {left} detik</p>
-      {mode === 'demo' && <p className="text-xs text-muted-foreground">Mode demo: gelang disimulasikan tersambung dalam ±5 detik.</p>}
+      <p className="text-xs text-muted-foreground tabular-nums">Sisa {left} dtk</p>
+      {mode === 'demo' && <p className="text-xs text-muted-foreground">Mode demo: tersambung otomatis ±5 dtk.</p>}
     </div>
   )
 }

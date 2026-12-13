@@ -1,19 +1,18 @@
 // Menentukan keadaan tile Status SOS.
 // tone: netral (belum ada data / offline) | hijau | amber | merah
 export function sosState(device, pending) {
-  if (!device) return { label: 'Belum ada data', tone: 'neutral', active: false }
-  if (device.stale) return { label: 'Data Kedaluwarsa', tone: 'neutral', active: false, stale: true}
+  if (!device) return { label: 'Menunggu', tone: 'neutral', active: false }
+  if (device.stale) return { label: 'Offline', tone: 'neutral', active: false, stale: true }
   if (device.sos_active) {
     return {
-      label: 'SOS aktif',
+      label: 'SOS Aktif',
       tone: device.urgency === 'CRITICAL' ? 'crit' : 'high',
       active: true,
     }
   }
   const elevated = device.urgency === 'HIGH' || device.urgency === 'CRITICAL'
-  if (pending > 0 || elevated) return { label: 'Perlu perhatian', tone: 'high', active: false }
-  // Offline: kondisi terkini tidak terbaca, jadi jangan ditampilkan sebagai aman.
-  if (device.status !== 'ONLINE') return { label: 'Tidak diketahui', tone: 'neutral', active: false }
+  if (pending > 0 || elevated) return { label: 'Siaga', tone: 'high', active: false }
+  if (device.status !== 'ONLINE') return { label: 'Offline', tone: 'neutral', active: false }
   return { label: 'Aman', tone: 'ok', active: false }
 }
 
@@ -46,15 +45,15 @@ export function sensorFaults(device) {
   if (device.bpm_valid === false) {
     faults.push({
       key: 'bpm',
-      sensor: 'Sensor Detak Jantung (MAX30102)',
-      detail: 'Pembacaan BPM tidak valid — periksa posisi sensor pada pergelangan.',
+      sensor: 'BPM',
+      detail: 'Sensor detak jantung tidak valid.',
     })
   }
   if (device.imu_valid === false) {
     faults.push({
       key: 'imu',
-      sensor: 'Sensor IMU (GY-87 / MPU6050)',
-      detail: 'Pembacaan orientasi/gestur tidak valid — deteksi gestur SOS mungkin terganggu.',
+      sensor: 'IMU',
+      detail: 'Sensor gerak tidak valid.',
     })
   }
   return faults

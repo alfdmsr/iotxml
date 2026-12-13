@@ -13,7 +13,7 @@ import StepDetails from './StepDetails'
 import StepGuide from './StepGuide'
 import StepWait from './StepWait'
 
-const STEPS = ['Data gelang', 'Panduan Engineer', 'Menunggu sinyal']
+const STEPS = ['Data', 'Firmware', 'Sinyal']
 
 // Dialog bertahap "Hubungkan Gelang".
 // fixedCaregiver: penanggap yang sedang masuk (gelang otomatis miliknya); null untuk admin.
@@ -70,7 +70,7 @@ function Wizard({ fixedCaregiver, detailPath, onClose }) {
     <div className="grid gap-4">
       <DialogHeader>
         <DialogTitle>Hubungkan Gelang</DialogTitle>
-        <DialogDescription>Daftarkan gelang, berikan panduan ke tim Engineer, lalu tunggu sinyal pertamanya.</DialogDescription>
+        <DialogDescription>Daftar gelang, atur firmware, lalu tunggu sinyal.</DialogDescription>
       </DialogHeader>
 
       <ol className="flex items-center gap-2 text-xs" aria-label="Langkah">
@@ -102,7 +102,7 @@ function Wizard({ fixedCaregiver, detailPath, onClose }) {
               {step === 0 ? 'Batal' : 'Kembali'}
             </Button>
             <Button type="button" onClick={next}>
-              {step === 0 ? 'Lanjut' : 'Mulai menunggu sinyal'}
+              {step === 0 ? 'Lanjut' : 'Tunggu Sinyal'}
             </Button>
           </>
         ) : state === 'connected' ? (

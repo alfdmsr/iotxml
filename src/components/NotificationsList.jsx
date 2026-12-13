@@ -24,11 +24,7 @@ export default function NotificationsList({ items, linkOf }) {
   const unread = items.filter((n) => !n.read)
 
   if (!items.length) {
-    return (
-      <EmptyState icon={BellOff} title="Belum ada notifikasi">
-        Peringatan SOS, baterai lemah, dan gelang offline akan muncul di sini.
-      </EmptyState>
-    )
+    return <EmptyState icon={BellOff} title="Belum ada notifikasi" />
   }
 
   return (
@@ -47,7 +43,7 @@ export default function NotificationsList({ items, linkOf }) {
             toast.success('Semua notifikasi ditandai dibaca')
           }}
         >
-          <CheckCheck /> Tandai semua dibaca
+          <CheckCheck /> Baca Semua
         </Button>
       </div>
       <ul className="divide-y rounded-lg border">
@@ -75,7 +71,7 @@ export default function NotificationsList({ items, linkOf }) {
               </div>
               {!n.read && (
                 <Button variant="ghost" size="sm" className="cursor-pointer" onClick={() => markNotificationRead(n.id)}>
-                  Tandai dibaca
+                  Dibaca
                 </Button>
               )}
             </li>

@@ -44,9 +44,9 @@ export default function AppearanceSettings() {
   return (
     <SettingsSection
       title="Tampilan"
-      description="Font dan tema dashboard. Berlaku untuk browser ini."
+      description="Font dan tema antarmuka."
       onSubmit={save}
-      saveLabel="Simpan tampilan"
+      saveLabel="Simpan"
     >
       <fieldset className="grid gap-3">
         <legend className="mb-3 text-sm font-medium">Font</legend>

@@ -2,10 +2,10 @@ import { cn } from 'cn'
 import { useData } from '../context/useData'
 
 const STATES = {
-  demo: { label: 'Mode demo', dot: 'bg-high', hint: 'Data contoh dengan simulator; tidak tersambung ke gelang asli.' },
-  connecting: { label: 'Menghubungkan…', dot: 'bg-offline', hint: 'Menunggu data pertama dari Firebase.' },
-  connected: { label: 'Terhubung ke Firebase', dot: 'bg-ok', hint: 'Membaca data gelang dari Firebase (hanya baca).' },
-  error: { label: 'Firebase gagal', dot: 'bg-crit', hint: 'Tidak bisa membaca Firebase.' },
+  demo: { label: 'Demo', dot: 'bg-high', hint: 'Mode simulasi data.' },
+  connecting: { label: 'Menghubungkan…', dot: 'bg-offline', hint: 'Menunggu sinyal Firebase.' },
+  connected: { label: 'Live', dot: 'bg-ok', hint: 'Terhubung ke Firebase RTDB.' },
+  error: { label: 'Error', dot: 'bg-crit', hint: 'Koneksi Firebase gagal.' },
 }
 
 // Label sumber data di header: mode demo atau status koneksi Firebase.

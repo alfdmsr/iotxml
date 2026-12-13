@@ -3,10 +3,10 @@ import { cn } from 'cn'
 import Tile, { TileValue } from '../Tile'
 
 function level(pct, offline) {
-  if (pct == null) return ['Daya Baterai (Tanpa Sensor ADC)', undefined, '']
-  if (pct < 20) return ['Perlu diisi', 'text-high', 'bg-high']
+  if (pct == null) return ['Tanpa ADC', undefined, '']
+  if (pct < 20) return ['Lemah', 'text-high', 'bg-high']
   if (offline) return ['Data terakhir', undefined, 'bg-offline']
-  return ['Daya cukup', 'text-ok', 'bg-chart-1']
+  return ['Cukup', 'text-ok', 'bg-chart-1']
 }
 
 export default function BatteryTile({ device, className }) {

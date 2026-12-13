@@ -25,13 +25,13 @@ export default function SosPanel({ events, pending, ack, stale = false,className
     <Card data-recent className={`min-h-0 min-w-0 gap-2 py-3 shadow-none ${className}`}>
       <CardHeader className="items-center gap-0 px-4">
         <CardTitle className="flex items-center gap-2 font-medium">
-          <h2>SOS terakhir</h2>
+          <h2>SOS Terakhir</h2>
           {stale ? (
-              <Badge variant="offline">Data Kedaluwarsa</Badge>
-            ) : pending > 0 ? (
+            <Badge variant="offline">Offline</Badge>
+          ) : pending > 0 ? (
             <Badge variant="critical">{pending} menunggu</Badge>
           ) : (
-            events.length > 0 && <Badge variant="normal">Semua ditanggapi</Badge>
+            events.length > 0 && <Badge variant="normal">Aman</Badge>
           )}
         </CardTitle>
         <CardAction>
@@ -40,14 +40,6 @@ export default function SosPanel({ events, pending, ack, stale = false,className
       </CardHeader>
 
       <CardContent className="flex min-h-0 flex-1 flex-col gap-2 px-4 lg:[container-type:size]">
-        {stale && (
-          <p
-            role="status"
-            className="rounded-md border border-border bg-offline-soft px-3 py-2 text-xs text-muted-foreground"
-          >
-            Perangkat offline (<strong className="font-medium text-foreground">Data Kedaluwarsa</strong>). Daftar di bawah adalah riwayat terakhir, bukan prediksi SOS live.
-          </p>
-        )}
         <div className="flex h-32 items-center justify-center gap-5 lg:h-auto lg:min-h-20 lg:flex-1 lg:[@container(min-height:560px)]:flex-col">
           <SosDonut total={events.length} gesture={gesture} touch={touch} />
           <ul className="grid min-w-30 gap-2 text-sm lg:[@container(min-height:560px)]:flex lg:[@container(min-height:560px)]:gap-6">
@@ -57,9 +49,7 @@ export default function SosPanel({ events, pending, ack, stale = false,className
         </div>
         <Separator />
         {events.length === 0 ? (
-          <EmptyState icon={ShieldCheck} title="Belum ada kejadian SOS" className="py-6">
-            Kejadian dari gelang ini akan muncul di sini.
-          </EmptyState>
+          <EmptyState icon={ShieldCheck} title="Belum ada SOS" className="py-6" />
         ) : (
           <ul className="divide-y">
             {events.slice(0, MAX).map((e) => (

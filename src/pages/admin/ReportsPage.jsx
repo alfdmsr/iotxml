@@ -61,19 +61,19 @@ export default function ReportsPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Kpi icon={Siren} label="Total SOS" value={events.length} hint={`Rata-rata ${(events.length / DAYS).toFixed(1).replace('.', ',')} per hari`} />
-        <Kpi icon={Timer} label="Rata-rata waktu tanggap" value={formatMinutes(avg)} hint="Dari terpicu sampai ditanggapi" />
-        <Kpi icon={CircleSlash} label="Rasio alarm palsu" value={pct(falseRatio)} hint="Dari kejadian yang sudah ditutup" />
-        <Kpi icon={RotateCw} label="Lewat gestur" value={pct(events.length ? gesture / events.length : null)} hint={`${gesture} gestur, ${touch} sentuhan`} />
+        <Kpi icon={Siren} label="Total SOS" value={events.length} hint={`${(events.length / DAYS).toFixed(1).replace('.', ',')} / hari`} />
+        <Kpi icon={Timer} label="Waktu Tanggap" value={formatMinutes(avg)} hint="Rata-rata respons" />
+        <Kpi icon={CircleSlash} label="Alarm Palsu" value={pct(falseRatio)} hint="Dari SOS selesai" />
+        <Kpi icon={RotateCw} label="Pemicu Gestur" value={pct(events.length ? gesture / events.length : null)} hint={`${gesture} gestur · ${touch} sentuh`} />
       </div>
 
       <div className="grid gap-3 lg:grid-cols-3">
-        <ChartCard title="SOS per hari" description={`Jumlah kejadian tiap hari, ${DAYS} hari terakhir.`} className="lg:col-span-2">
+        <ChartCard title="SOS Harian" description={`${DAYS} hari terakhir`} className="lg:col-span-2">
           <div className="h-60">
             <DailyBars data={daily} />
           </div>
         </ChartCard>
-        <ChartCard title="Gestur vs sentuhan" description="Sumber pemicu SOS.">
+        <ChartCard title="Sumber Pemicu">
           <div className="flex h-60 flex-col items-center justify-center gap-4">
             <div className="h-36">
               <SosDonut total={events.length} gesture={gesture} touch={touch} />
@@ -84,7 +84,7 @@ export default function ReportsPage() {
             </ul>
           </div>
         </ChartCard>
-        <ChartCard title="Distribusi urgensi" description="Tingkat urgensi saat SOS terpicu.">
+        <ChartCard title="Distribusi Urgensi">
           <ul className="grid gap-3" aria-label="Distribusi urgensi">
             {urgency.map(({ key, count }) => {
               const Icon = URGENCY_META[key].icon
@@ -105,7 +105,7 @@ export default function ReportsPage() {
             })}
           </ul>
         </ChartCard>
-        <ChartCard title="Waktu tanggap per penanggap" description="Rata-rata menit dari terpicu sampai ditanggapi (tercepat di atas)." className="lg:col-span-2">
+        <ChartCard title="Kecepatan Tanggap" description="Rata-rata per penanggap" className="lg:col-span-2">
           {responders.length ? (
             <div style={{ height: Math.max(120, responders.length * 40) }}>
               <HorizontalBars data={responders} dataKey="avg" format={(v) => formatMinutes(v)} />
@@ -138,7 +138,7 @@ function ChartCard({ title, description, className, children }) {
     <Card className={cn('gap-3 py-4 shadow-none', className)}>
       <CardHeader className="px-4">
         <CardTitle className="font-medium">{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
+        {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
       <CardContent className="px-4">{children}</CardContent>
     </Card>

@@ -10,31 +10,26 @@ function groups(device, events, deviceId) {
     {
       title: 'Perangkat',
       rows: [
-        ['ID perangkat', deviceId],
-        ['Status', device.stale ? 'Offline (Data kedaluwarsa)' : device.status === 'ONLINE' ? 'Online' : 'Offline'],
-        ['Baterai', device.battery_pct == null ? 'N/A (Tanpa Sensor ADC)' : show(device.battery_pct, '%')],
-        ['Terakhir terlihat', timeAgo(device.last_seen_ms)],
-        ['Waktu data terakhir', formatTime(device.last_seen_ms)],
+        ['ID', deviceId],
+        ['Status', device.stale ? 'Offline' : device.status === 'ONLINE' ? 'Online' : 'Offline'],
+        ['Baterai', device.battery_pct == null ? 'Tanpa ADC' : show(device.battery_pct, '%')],
+        ['Terakhir aktif', `${timeAgo(device.last_seen_ms)} · ${formatTime(device.last_seen_ms)}`],
       ],
     },
     {
-      title: 'Kondisi pengguna',
+      title: 'Sensor & SOS',
       rows: [
         ['Detak jantung', show(device.bpm, ' BPM')],
-        ['Pembacaan BPM', yesNo(device.bpm_valid, 'Valid', 'Tidak valid (Gangguan sensor)')],
-        [
-          'Pembacaan IMU',
-          device.imu_valid === false ? 'Tidak valid (Gangguan sensor)' : device.imu_valid === true ? 'Valid' : '-',
-        ],
-        ['SOS', yesNo(device.sos_active, 'Aktif', 'Tidak aktif')],
-        ['Urgensi', device.urgency ? urgencyStyle(device.urgency).label : '-'],
+        ['Sensor BPM', yesNo(device.bpm_valid, 'Valid', 'Error')],
+        ['Sensor IMU', device.imu_valid === false ? 'Error' : device.imu_valid === true ? 'Valid' : '-'],
+        ['Status SOS', `${yesNo(device.sos_active, 'Aktif', 'Aman')} · ${device.urgency ? urgencyStyle(device.urgency).label : '-'}`],
       ],
     },
     {
       title: 'Model TinyML',
       rows: [
-        ['Versi model', show(device.model_version)],
-        ['Waktu inferensi (gestur terakhir)', show(lastInferenceMs(events), ' ms')],
+        ['Versi', show(device.model_version)],
+        ['Inferensi', show(lastInferenceMs(events), ' ms')],
       ],
     },
     {
@@ -42,8 +37,7 @@ function groups(device, events, deviceId) {
       rows: [
         ['Arah', compassLabel(device.compass_dir)],
         ['Heading', show(device.heading_deg, '°')],
-        ['Roll', show(device.roll_deg, '°')],
-        ['Pitch', show(device.pitch_deg, '°')],
+        ['Roll / Pitch', `${show(device.roll_deg, '°')} / ${show(device.pitch_deg, '°')}`],
       ],
     },
   ]
